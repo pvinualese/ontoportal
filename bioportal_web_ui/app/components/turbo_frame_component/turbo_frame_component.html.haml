@@ -1,0 +1,16 @@
+%div.d-flex.flex-column{data: {controller: 'turbo-frame-error'}}
+  = turbo_frame_tag @id, **turbo_frame_html_options do
+    %div.hide-if-loading
+      = content
+  %div.show-if-loading.my-auto.mx-auto
+    - if loader?
+      = loader
+    - else
+      %div.p-3
+        = render LoaderComponent.new(type: 'pulsing')
+  %span{'data-turbo-frame-error-target': 'errorMessage', style:'display: none; width: 100%'}
+    - if error?
+      = error
+    - else
+      %div
+        = render Display::AlertComponent.new(type:'danger')

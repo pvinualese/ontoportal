@@ -1,0 +1,11 @@
+-# Google measurement ID
+- tag_id = Rails.configuration.settings.dig(:google_analytics, :tag_id)
+
+- if tag_id.present? && analytics_consent?
+  <script async src="https://www.googletagmanager.com/gtag/js?id=#{tag_id}"></script>
+  %script
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', '#{tag_id}');
